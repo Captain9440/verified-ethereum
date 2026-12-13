@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM KeccakLayer chiCoeffs/shatAt/batchWeights/weightTabs: exact laws",
+  "claim": "Formal package directly over the pinned Statement.Prover.KeccakLayer primitives chiCoeffs, shatAt, batchWeights and weightTabs (leanEthereum/leanVM@b813e679), the Keccak GKR layer's coefficient, mask-read, weight primitives, with no hypotheses. chiCoeffs is exactly the three coefficients of x |-> kappa*(l0+x*d0)+(kappa+l1+x*d1)*(l2+x*d2): polyEval at every x is that value, the last coefficient is d1*d2, so the degree drops below two iff d1=0 or d2=0, sharp at d1=d2=1 giving [0,0,1]. shatAt reads exactly the two bytes of the mask at (z,j), lo[mask%256]+hi[mask/256%256]: mask bits at or above bit 16 are invisible (65536 aliases 0), lo/hi entries at or above 256 are invisible, and mask 1 reads exactly lo[1]+hi[0]. batchWeights has length exactly 1600, entry j exactly eq[j]+beta*(eq[keccakAlong j 4]+beta*eq[keccakAlong j 3]) for eq=eqTable p, collapsing at beta=0 to the first 1600 equality weights. weightTabs has size exactly 200, entry (q,b) exactly the sum of w[8q+t] over set bits t<8 of b, with w entries at or above 1600 invisible.",
+  "novelty": "Fresh crowding check 2026-12-13: issue search in this repository returns 0 for chiCoeffs, 0 for shatAt, 1 for batchWeights and 1 for weightTabs, both the same merged #529 (honest Keccak GKR layers complete beside the verifier), which claims no coefficient, mask-read, weight-entry, truncation or fiber law for any of the four. No open or merged title or research slug claims these laws. Nearest work disclosed: open #626 (gCoeffs first-message conformance, different function, no such law), open #1100 and #974 (embedMask/clmul mask semantics and aliasing, not claimed here), and this contributor's credited #657 eqKernel, #701 polyEval, #793 hatAt, #877 mulPairs, #922 foldHigh, #949 mulLine and #1002 glueTablesA/tensorA: different files, functions and properties. The four KeccakLayer primitives are bundled together so none is split into a later PR.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/529",
+      "relationship": "Merged. Honest Keccak GKR layers complete beside the verifier; mentions batchWeights/weightTabs in the layer proof. No exact entry, truncation, collapse or fiber law for chiCoeffs, shatAt, batchWeights or weightTabs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/626",
+      "relationship": "Open. Packed Keccak-GKR 47-coefficient first-message conformance for gCoeffs. Different function; no chiCoeffs/shatAt/batchWeights/weightTabs law claimed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1100",
+      "relationship": "Open. RMFE mask-level AND/chi exactness for embedMask and clmul. Those functions are not claimed here; chiProduct is not claimed here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/KeccakLayer.lean",
+      "relationship": "Pinned upstream definitions anchoring the statement: chiCoeffs, shatAt, batchWeights, weightTabs. Imported directly, zero custom definitions in the headline statement."
+    }
+  ],
+  "research_direction": "leanVM KeccakLayer chiCoeffs/shatAt/batchWeights/weightTabs exact laws",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/KeccakLayer.lean",
+        "title": "leanVM Statement.Prover.KeccakLayer: chiCoeffs/shatAt/batchWeights/weightTabs definitions",
+        "relationship": "Defines the Keccak GKR layer primitives whose exact coefficient, mask-read, weight-entry, size and truncation laws are proved here.",
+        "priority_evidence": "Pinned LeanVM@b813e679 in the track AGENTS.md Policy v7 library list.",
+        "authors": [
+          "leanEthereum contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/main/AGENTS.md",
+        "title": "Verified Ethereum track AGENTS.md: leanVM territory and formal format",
+        "relationship": "Track territory includes leanVM WHIR/Keccak GKR; formal format, 32768-byte formal_statement cap and claim flow followed here.",
+        "priority_evidence": "ResearchV6 / Policy v7, Lean 4.36.0, recorded in AGENTS.md.",
+        "authors": [
+          "MuncleUscles"
+        ]
+      }
+    ],
+    "discovery_basis": "Scouted 2026-12-13 as the final VE candidate after eqKernel, polyEval, hatAt, mulPairs, foldHigh, mulLine and glueTensor credited (Portal 9/10); crowding re-verified the same day (chiCoeffs/shatAt 0 search hits, batchWeights/weightTabs 1 each, merged #529 only). Exact laws read off the pinned definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-layer-exact-weights.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-keccak-layer-exact-weights.json --lean, or hosted preflight on the PR. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC03e2fd5f30B21472bcd584a0e6364C40984cB59",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact chiCoeffs coefficient/evaluation/degree-drop law with sharp witness, shatAt two-byte mask read with 16-bit aliasing and 256-entry table truncation, batchWeights length/entry/beta=0 collapse, weightTabs size/entry-sum/1600-truncation, directly over the pinned KeccakLayer definitions. Crowding checked live 2026-12-13. Hosted 6-checker preflight is the pinned-library check."
+  },
+  "limitations": "Characterises chiCoeffs, shatAt, batchWeights and weightTabs themselves: exact size, entry, evaluation, collapse, aliasing and truncation invisibility. It does not prove Keccak GKR layer soundness or completeness (merged #529), gCoeffs conformance (open #626), embedMask/clmul mask semantics (open #1100/#974), or any packRound/posRound corollary. Single headline declaration, no custom definitions in the signature, statement well under the 32768-byte cap."
+}
